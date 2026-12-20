@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry Desk — the full US import duty, before your goods ship</title>
+<link rel="icon" type="image/png" href="img/blackstone-mark.png">
+<meta name="description" content="Landed US duty by tariff line, origin and date of entry: base rate, Chapter 99 remedies and CBP fees, from official US government sources.">
+
+<style>
+/* fonts are self-hosted in fonts/ (SIL Open Font License): no third-party calls */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  --canvas:#07080A; --card:#0E1015; --ivory:#F5F5F7; --slate:#9CA3AF; --muted:#6B7280;
+  --gold:#E5A95C; --emerald:#10B981; --hair:rgba(255,255,255,.09);
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace; --ease:cubic-bezier(.16,1,.3,1);
+  /* names the app code uses */
+  --paper:#07080A; --paper-2:#0E1015; --ink:#F5F5F7; --ink-soft:#9CA3AF;
+  --rule:rgba(255,255,255,.14); --rule-soft:rgba(255,255,255,.08);
+  --stamp:#E5A95C; --pending:#E5A95C; --clear:#10B981;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+html,body{margin:0;padding:0}
+body{background:var(--canvas);color:var(--ivory);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--canvas)}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--serif);letter-spacing:-.025em;line-height:.96}
+.gold{color:var(--gold)} .em{color:var(--emerald)}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- 1. nav ---------- */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 32px);max-width:880px;
+  display:flex;align-items:center;gap:18px;padding:8px 10px 8px 20px;border-radius:9999px;
+  background:rgba(14,16,21,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
+.nav .brand{display:flex;align-items:center;gap:8px;font:400 22px/1 var(--serif);text-decoration:none;white-space:nowrap}
+.logo{display:inline-flex;background:#FFFFFF;border-radius:8px;padding:3px 6px;line-height:0}
+.logo img{display:block;height:30px;width:auto}
+.logo.big{border-radius:12px;padding:10px 14px}.logo.big img{height:72px}
+.nav .brand .mark{height:24px;width:auto;display:block}
+.nav .brand .by{font:600 11px/1.15 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);width:86px;white-space:normal}
+.nav .brand .sep{width:1px;height:22px;background:rgba(255,255,255,.15);margin:0 4px}
+.nav .brand i{width:7px;height:7px;border-radius:50%;background:var(--emerald);display:block}
+.nav .navlinks{display:flex;gap:22px;margin:0 auto}
+.nav .navlinks a{font:500 13px/1 var(--sans);color:var(--slate);text-decoration:none;transition:color .3s var(--ease)}
+.nav .navlinks a:hover,.nav .soft:hover{color:var(--ivory)}
+.nav .soft{font:500 13px/1 var(--sans);color:var(--slate);text-decoration:none;white-space:nowrap;margin-left:auto}
+.nav .navlinks + .soft{margin-left:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1 var(--sans);text-decoration:none;
+  cursor:pointer;border:1px solid transparent;transition:transform .4s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--canvas)}
+.btn-gold:hover{background:#EDBB78}
+.btn-ghost{border-color:rgba(255,255,255,.15);color:var(--ivory);background:transparent}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35)}
+.nav .btn{padding:9px 20px;border-radius:9999px;font-size:13px;white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- 2. hero ---------- */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 40%,#000 30%,transparent 80%);
+          mask-image:radial-gradient(ellipse 70% 65% at 50% 40%,#000 30%,transparent 80%)}
+.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--hair);border-radius:9999px;
+  background:rgba(255,255,255,.02);color:var(--slate)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--emerald);display:block}
+.hero h1{margin:26px 0 22px;font:400 clamp(44px,5.2vw,76px)/.96 var(--serif);letter-spacing:-.025em;color:var(--ivory)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero .sub{font:400 17px/1.6 var(--sans);color:var(--slate);max-width:500px;margin:0 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.cta-row .btn{border-radius:10px;padding:14px 28px}
+.cta-row .btn-ghost{padding:14px 24px}
+.micro{margin-top:18px;font:400 12px/1.5 var(--sans);color:var(--muted)}
+
+.preview{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.preview .pbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.preview .dots{display:flex;gap:6px}.preview .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12);display:block}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--hair);border-radius:12px;margin-bottom:20px}
+.seg button{flex:1;padding:9px 10px;border:none;border-radius:8px;background:transparent;color:var(--slate);
+  font:500 12.5px/1.2 var(--sans);cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease)}
+.seg button[aria-selected=true]{background:rgba(255,255,255,.07);color:var(--ivory)}
+.flow{display:grid;gap:8px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.flow.swap{opacity:0;transform:translateY(6px)}
+.step{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--hair);border-radius:10px}
+.step span{color:var(--slate);font-size:13.5px}
+.step b{font:500 14px/1 var(--mono);color:var(--ivory)}
+.step.total{border-color:rgba(229,169,92,.35);background:rgba(229,169,92,.05)}
+.step.total span{color:var(--ivory);font-weight:500}
+.preview .foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px;flex-wrap:wrap}
+.stat{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9999px;font:500 11px/1 var(--mono);
+  letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(16,185,129,.35);color:var(--emerald);background:rgba(16,185,129,.08)}
+.stat.warn{border-color:rgba(229,169,92,.4);color:var(--gold);background:rgba(229,169,92,.07)}
+.preview .note{font-size:12px;color:var(--muted)}
+
+/* ---------- 3. proof strip ---------- */
+.proof{border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#0A0C10;padding:28px 24px}
+.proof .grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.proof .m{border-left:1px solid var(--hair);padding-left:20px}
+.proof .m:first-child{border-left:none;padding-left:0}
+.proof .v{font:400 36px/1 var(--serif);color:var(--ivory)}
+.proof .l{font:400 13px/1.5 var(--sans);color:var(--slate);margin-top:8px}
+
+/* ---------- section heads ---------- */
+.section{padding:110px 0 0}
+.shead{max-width:640px;margin-bottom:40px}
+.shead .tag{color:var(--gold)}
+.shead h2{margin:14px 0 12px;font:400 clamp(36px,4vw,52px)/.96 var(--serif);letter-spacing:-.025em}
+.shead p{margin:0;color:var(--slate);font-size:16px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* ---------- the tool ---------- */
+.toolband{height:200px;border-radius:16px;margin-bottom:28px;position:relative;overflow:hidden;border:1px solid var(--hair);
+  background:#0E1015 url(img/flag-waving.jpg) center 40%/cover no-repeat}
+.toolband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.92) 0%,rgba(7,8,10,.55) 55%,rgba(7,8,10,.25) 100%)}
+.toolband div{position:absolute;z-index:1;left:28px;bottom:24px}
+.toolband h2{font:400 44px/.96 var(--serif);letter-spacing:-.025em}
+.toolband p{margin:8px 0 0;color:var(--slate)}
+.controls{position:relative;z-index:60;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:7px}
+.f label{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.f.grow{flex:1;min-width:240px}.f.grow input{width:100%}
+input[type=text],input[type=date],select{height:44px;padding:0 13px;border:1px solid rgba(255,255,255,.12);border-radius:10px;
+  background:#07080A;color:var(--ivory);font:400 14px/1 var(--sans);color-scheme:dark;transition:border-color .3s var(--ease)}
+input::placeholder{color:var(--muted)}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+select option,select optgroup{background:#0E1015}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--slate);cursor:pointer;padding-bottom:12px}
+.chk input{accent-color:var(--gold);width:15px;height:15px}
+.ta-host{position:relative}
+.ta{position:absolute;z-index:200;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;max-height:300px;overflow:auto}
+.ta div{padding:10px 14px;border-bottom:1px solid var(--hair);cursor:pointer;font-size:13px;line-height:1.35}
+.ta div:last-child{border-bottom:none}
+.ta div:hover,.ta div[aria-selected=true]{background:rgba(255,255,255,.05)}
+.ta code{font:500 12.5px var(--mono);display:block}
+.ta small{color:var(--slate);display:block;margin-top:2px}
+
+.statusline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 2px 0}
+.vintage{font:400 11.5px/1.6 var(--mono);color:var(--slate)}
+.vintage b{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.vintage br{display:none}
+.vintage .warn{color:var(--gold)}
+.agedial{width:40px;height:40px;flex:none}.agedial svg{width:100%;height:100%;display:block;overflow:visible}
+#ageArc{transition:stroke-dashoffset .9s var(--ease),stroke .4s ease}
+
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--hair);border-radius:12px;margin:22px 0 6px;width:fit-content;max-width:100%}
+.tabs button{padding:10px 16px;border:none;border-radius:8px;background:transparent;color:var(--slate);font:500 13px/1 var(--sans);cursor:pointer;
+  transition:background .3s var(--ease),color .3s var(--ease)}
+.tabs button:hover{color:var(--ivory)}
+.tabs button[aria-selected=true]{background:rgba(255,255,255,.08);color:var(--ivory)}
+
+.sheet{background:var(--card);border:1px solid var(--hair);border-radius:16px;margin-top:16px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.sheet .controls{border:none;border-bottom:1px solid var(--hair);border-radius:0;box-shadow:none}
+.sheet-head{border-bottom:1px solid var(--hair);padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.sheet-head h2{font:400 34px/.96 var(--serif);letter-spacing:-.02em}
+.sheet-head .sub{color:var(--slate);font-size:13.5px;margin-top:8px}
+.seal{font:500 11px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:right;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px;
+  border-bottom:1px solid var(--hair);white-space:nowrap;cursor:pointer;user-select:none}
+th.num{text-align:right} th:hover{color:var(--slate)}
+td{padding:13px 14px;border-bottom:1px solid var(--hair);font-size:14px;vertical-align:baseline}
+td.mono{font-family:var(--mono)}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr{transition:background .25s var(--ease)}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+tr.best td{background:rgba(16,185,129,.05)}
+tr.best td:first-child{box-shadow:inset 2px 0 0 var(--emerald)}
+td.tot{font-weight:600}
+.free{color:var(--emerald);font-weight:600}
+.hot{color:var(--gold);font-weight:600}
+.manual{color:var(--gold);font-size:11px;letter-spacing:.06em}
+.chip{display:inline-block;font:500 10px/1 var(--mono);padding:3px 6px;border:1px solid rgba(255,255,255,.15);border-radius:6px;color:var(--slate);margin-left:6px}
+.chip.fta{border-color:rgba(16,185,129,.45);color:var(--emerald)}
+.bar{display:flex;height:6px;min-width:90px;border-radius:9999px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{display:block;font-style:normal;border-radius:9999px}
+.foot-note{padding:16px 24px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--slate);line-height:1.7}
+.alert{margin:0;padding:16px 24px;border-top:1px solid var(--hair);background:rgba(229,169,92,.05);font-size:13.5px}
+.alert h3{margin:0 0 6px;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.alert ul{margin:0;padding-left:18px}.alert li{margin:4px 0;font-size:13px}
+.alert a{color:var(--gold)}
+.empty{padding:70px 24px;text-align:center;color:var(--slate)}
+.empty .big{font:400 34px/1 var(--serif);color:var(--ivory);margin-bottom:12px}
+.empty code{border:1px solid var(--hair);border-radius:6px;padding:2px 6px;font-family:var(--mono);font-size:13px}
+.links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links button{font:500 13px/1 var(--sans)!important;padding:11px 15px!important;border:1px solid rgba(255,255,255,.15)!important;
+  border-radius:10px;background:transparent!important;color:var(--ivory)!important;text-decoration:none;cursor:pointer}
+.links a:hover,.links button:hover{border-color:var(--gold)!important}
+.drop{border:1px dashed rgba(255,255,255,.2);border-radius:12px;padding:44px;text-align:center;color:var(--slate)}
+.drop.over{border-color:var(--gold);color:var(--ivory)}
+.drop code{font-family:var(--mono);font-size:12px;border:1px solid var(--hair);padding:2px 5px;border-radius:6px}
+#lc-calc,#refreshNotices{background:var(--gold)!important;color:var(--canvas)!important;border:none!important;border-radius:10px;
+  font:600 13px/1 var(--sans)!important;letter-spacing:0!important;padding:12px 20px!important}
+.err{border:1px solid var(--gold);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.6}
+.err code{border:1px solid var(--hair);padding:1px 5px;border-radius:6px;font-family:var(--mono)}
+.hide{display:none}
+.stamp-best{display:inline-block;margin-left:8px;padding:2px 7px;font:500 9.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--emerald);border:1px solid rgba(16,185,129,.45);border-radius:9999px;vertical-align:1px}
+.count:not(td){display:inline-block}
+#presetField.inactive{opacity:.4}
+
+/* ---------- 4. bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:28px;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(229,169,92,.55),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover::before{opacity:1}
+.c7{grid-column:span 7}.c5{grid-column:span 5}
+.card .tag{color:var(--muted)}
+.card h3{margin:12px 0 10px;font:400 32px/1 var(--serif);letter-spacing:-.02em}
+.card p{margin:0;color:var(--slate);font-size:14.5px}
+.steps3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:26px}
+.steps3 .s{border:1px solid var(--hair);border-radius:12px;padding:16px;min-height:108px}
+.steps3 .s b{display:block;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.steps3 .s span{font-size:13.5px;color:var(--ivory)}
+.steps3 .arrow{color:var(--muted)}
+.slider-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.slider-out div{border:1px solid var(--hair);border-radius:12px;padding:14px}
+.slider-out small{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.slider-out b{font:400 30px/1 var(--serif);color:var(--emerald)}
+input[type=range]{width:100%;margin-top:22px;accent-color:var(--gold)}
+.range-lbl{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted);margin-top:6px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.badges div{border:1px solid var(--hair);border-radius:10px;padding:12px 14px;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ivory)}
+.badges div small{display:block;font:400 12px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--slate);margin-top:4px}
+.digest-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--slate);cursor:pointer}
+.switch input{appearance:none;width:36px;height:20px;border-radius:9999px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;margin:0;transition:background .3s var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ivory);transition:transform .3s var(--ease)}
+.switch input:checked{background:var(--emerald)}
+.switch input:checked::after{transform:translateX(16px)}
+.digest{margin:14px 0 0;padding:0;list-style:none}
+.digest li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--hair);font-size:13.5px}
+.digest li span{font:400 12px var(--mono);color:var(--muted)}
+.digest li a{text-decoration:none}.digest li a:hover{color:var(--gold)}
+
+/* ---------- 5. dual audience ---------- */
+.dual{max-width:920px;margin:0 auto}
+.seg.wide{max-width:420px;margin:0 auto 28px}
+.panel{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.points h4{margin:0 0 8px;font:400 24px/1.05 var(--serif)}
+.points p{margin:0;color:var(--slate);font-size:14px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--hair);padding-top:22px}
+.timeline div{padding-right:18px}
+.timeline b{display:block;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.timeline span{font-size:14px;color:var(--ivory)}
+pre.code{margin:0;padding:22px;border-radius:12px;background:#07080A;border:1px solid var(--hair);overflow:auto;
+  font:400 13px/1.7 var(--mono);color:var(--ivory)}
+.code .k{color:#C792EA}.code .s{color:var(--emerald)}.code .c{color:var(--muted)}.code .f{color:var(--gold)}
+.codebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.codebar .btn{padding:8px 14px;border-radius:8px;font-size:12.5px}
+
+/* ---------- 6. final CTA + footer ---------- */
+.final{max-width:1040px;margin:110px auto 0;border:1px solid rgba(229,169,92,.25);border-radius:24px;padding:56px 32px;text-align:center;
+  position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(229,169,92,.06) 0%,rgba(14,16,21,.9) 100%)}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/capitol-flag.jpg) center 60%/cover;opacity:.16}
+.final h2{font:400 clamp(36px,4.4vw,56px)/.96 var(--serif);letter-spacing:-.025em;max-width:720px;margin:0 auto 16px}
+.final p{color:var(--slate);margin:0 auto 28px;max-width:560px}
+.final .cta-row{justify-content:center}
+footer{max-width:1120px;margin:110px auto 0;padding:48px 24px 36px;border-top:1px solid var(--hair)}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:24px}
+footer h5{margin:0 0 14px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 10px;font-size:13.5px}
+footer li a{color:var(--slate);text-decoration:none}footer li a:hover{color:var(--ivory)}
+footer .brand{font:400 26px/1 var(--serif)}
+footer .legal{margin:36px 0 0;padding-top:22px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted)}
+footer .legal p{margin:0;max-width:760px}
+.sys{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--slate)}
+.sys i{width:8px;height:8px;border-radius:50%;background:var(--emerald);display:block}
+.sys.off i{background:var(--gold)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none} }
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero .container{grid-template-columns:1fr}
+  .c7,.c5{grid-column:1 / -1}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .nav .navlinks,.nav .soft,.nav .brand .by,.nav .brand .sep{display:none}
+  .nav .btn{margin-left:auto}
+  .proof .grid{grid-template-columns:1fr 1fr}
+  .proof .m:nth-child(3){border-left:none;padding-left:0}
+  .points,.timeline{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr}.steps3 .arrow{display:none}
+  th,td{padding:10px 8px;font-size:12.5px}
+  .seal{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><img class="mark" src="img/blackstone-mark.png" alt="Blackstone Shipping" width="40" height="26"><span class="by">Blackstone Shipping</span><span class="sep" aria-hidden="true"></span>Entry Desk</a>
+  <div class="navlinks">
+    <a href="#how">How it works</a>
+    <a href="#tool">Calculator</a>
+    <a href="#security">Security</a>
+  </div>
+  <a class="soft" href="#sources">Official sources</a>
+  <a class="btn btn-gold" href="#tool">Price a shipment</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="reveal">
+      <span class="pill tag"><i aria-hidden="true"></i>Official US government sources • Checked daily</span>
+      <h1>Know the full US duty <em>before your goods ship.</em></h1>
+      <p class="sub">Enter a tariff line, a country of origin and a date of entry. Entry Desk adds the base rate, every Chapter 99 trade remedy and CBP's fees, line by line, so buyers, brokers and leaders see the same number.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#tool">Price a shipment — no login</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="micro">USITC • Federal Register • CBP &nbsp;·&nbsp; Reference tool, not customs advice</div>
+    </div>
+
+    <div class="preview reveal" aria-label="Live example">
+      <div class="pbar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="tag" style="color:var(--muted)" id="pvMeta">Live example · $50,000 · ocean</span></div>
+      <div class="seg" role="tablist" id="pvTabs">
+        <button role="tab" aria-selected="true" data-i="0">India</button>
+        <button role="tab" aria-selected="false" data-i="1">Vietnam</button>
+        <button role="tab" aria-selected="false" data-i="2">Mexico (USMCA)</button>
+      </div>
+      <div class="flow" id="pvFlow">
+        <div class="step"><span>Loading live tariff data…</span><b>—</b></div>
+      </div>
+      <div class="foot"><span class="stat" id="pvStat">—</span><span class="note" id="pvNote">HTS 6109.10.00 · cotton T-shirts</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="proof" aria-label="Data at a glance">
+  <div class="grid">
+    <div class="m"><div class="v" id="kLines">—</div><div class="l">Tariff lines from the USITC schedule</div></div>
+    <div class="m"><div class="v" id="kEcon">—</div><div class="l">Economies with a Section 301 forced-labor rate</div></div>
+    <div class="m"><div class="v">3</div><div class="l">Official sources: USITC, Federal Register, CBP</div></div>
+    <div class="m"><div class="v" id="kCheck">—</div><div class="l">Since the schedule was last confirmed against USITC</div></div>
+  </div>
+</section>
+
+<section class="section" id="tool">
+  <div class="container">
+    <div class="toolband reveal"><div><span class="tag gold">The calculator</span><h2>Compare every origin, in one view.</h2>
+      <p>Base rate, Chapter 99 heading and CBP fees for your date of entry.</p></div></div>
+
+    <div class="controls">
+      <div class="f grow ta-host">
+        <label for="hts">Tariff line or product</label>
+        <input type="text" id="hts" placeholder="6109.10.00 or cotton t-shirt" aria-autocomplete="list" autocomplete="off">
+        <div class="ta" id="ta" hidden></div>
+      </div>
+      <div class="f"><label for="value">Value USD</label>
+        <input type="text" id="value" value="50000" inputmode="decimal" style="width:130px"></div>
+      <div class="f"><label for="entryDate">Date of entry</label>
+        <input type="date" id="entryDate" style="width:160px"></div>
+      <div class="f"><label for="origin">Origin</label>
+        <select id="origin" style="width:220px"></select></div>
+      <label class="chk"><input type="checkbox" id="ocean" checked> Ocean freight</label>
+      <label class="chk"><input type="checkbox" id="fta" checked> Claim FTA rates</label>
+    </div>
+    <div class="statusline">
+      <div class="agedial" id="agedial" title="Days since the tariff schedule was last confirmed against USITC">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/>
+          <circle id="ageArc" cx="50" cy="50" r="43" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="270.2" stroke-dashoffset="270.2" transform="rotate(-90 50 50)"/>
+          <text id="ageNum" x="50" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" fill="#F5F5F7">–</text>
+        </svg>
+      </div>
+      <div class="vintage" id="vintage">loading…</div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-view="compare">Compare origins</button>
+      <button role="tab" aria-selected="false" data-view="landed">Landed cost</button>
+      <button role="tab" aria-selected="false" data-view="batch">Price an invoice</button>
+      <button role="tab" aria-selected="false" data-view="changed">What changed</button>
+      <button role="tab" aria-selected="false" data-view="updates">Tariff updates</button>
+    </div>
+    <div id="view-compare"></div>
+    <div id="view-landed" class="hide"></div>
+    <div id="view-batch" class="hide"></div>
+    <div id="view-changed" class="hide"></div>
+    <div id="view-updates" class="hide"></div>
+    <div class="links" id="links" hidden></div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="shead reveal"><span class="tag">Why it matters</span>
+      <h2>Duty is no longer one number in a book.</h2>
+      <p>Since 2025 much of US duty comes from temporary measures that change by country and by date. Entry Desk shows each part separately.</p></div>
+    <div class="bento">
+      <div class="card c7 reveal">
+        <span class="tag">For everyone who quotes a price</span>
+        <h3>Three inputs. One honest answer.</h3>
+        <p>No account and nothing to install. Anything the tool cannot calculate is listed, not hidden.</p>
+        <div class="steps3">
+          <div class="s"><b>01 · ENTER</b><span>Tariff line, origin, value and date of entry</span></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="s"><b>02 · APPLY</b><span>Base or FTA rate, Chapter 99 remedy, CBP fees for that date</span></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="s"><b>03 · DECIDE</b><span>Landed cost per origin, cheapest first</span></div>
+        </div>
+      </div>
+      <div class="card c5 reveal">
+        <span class="tag">CBP fee calculator</span>
+        <h3>See the fees on any shipment.</h3>
+        <p id="feeLabel">Merchandise Processing Fee and Harbor Maintenance Fee, at today's rates.</p>
+        <input type="range" id="feeSlider" min="0" max="100" value="57" aria-label="Shipment value">
+        <div class="range-lbl"><span>$1,000</span><span id="feeValue">$50,000</span><span>$1,000,000</span></div>
+        <div class="slider-out">
+          <div><small>MPF</small><b id="feeMpf">—</b></div>
+          <div><small>HMF (ocean)</small><b id="feeHmf">—</b></div>
+        </div>
+      </div>
+      <div class="card c5 reveal" id="security">
+        <span class="tag">Security & data</span>
+        <h3>Read-only by design.</h3>
+        <p>The page can read published tariff data and nothing else. Only the sync jobs and the data owner can change a rate.</p>
+        <div class="badges">
+          <div>Row Level Security<small>Enforced in the database</small></div>
+          <div>Read-only key<small>The only key in the page</small></div>
+          <div>No personal data<small>Public tariff data only</small></div>
+          <div>Audit trail<small>Every rate change logged</small></div>
+        </div>
+      </div>
+      <div class="card c7 reveal">
+        <span class="tag">Tariff notices</span>
+        <h3>Changes, as they are published.</h3>
+        <p>Federal Register notices are synced every hour; anything touching Chapter 99 or CBP fees is queued for review. CBP CSMS messages are linked from the Tariff updates tab.</p>
+        <div class="digest-head"><span class="tag" style="color:var(--muted)" id="digestMeta">Latest notices</span>
+          <label class="switch"><input type="checkbox" id="digestLive" checked> Synced only</label></div>
+        <ul class="digest" id="digest"><li><span>—</span><div>Loading…</div></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="container dual">
+    <div class="shead center reveal"><span class="tag">For leaders and for teams</span>
+      <h2>Built to be trusted, and checked.</h2></div>
+    <div class="seg wide" role="tablist" id="dualTabs">
+      <button role="tab" aria-selected="true" data-p="exec">Executive overview</button>
+      <button role="tab" aria-selected="false" data-p="tech">Technical &amp; API</button>
+    </div>
+    <div class="panel reveal" id="p-exec">
+      <div class="points">
+        <div><h4>Official sources only</h4><p>Rates come from the USITC tariff schedule. Remedies and fees cite a Federal Register or CBP notice.</p></div>
+        <div><h4>Right for the date</h4><p>Fees and remedies follow the date of entry, so back-dated and future entries are priced correctly.</p></div>
+        <div><h4>Gaps are shown</h4><p>Section 232 scope, China list rates and AD/CVD are flagged for review instead of guessed.</p></div>
+      </div>
+      <div class="timeline">
+        <div><b>Day 1</b><span>Database set up and the tariff schedule loaded from USITC</span></div>
+        <div><b>Day 2</b><span>Daily USITC check and hourly notice sync switched on</span></div>
+        <div><b>After approval</b><span>Published on the company domain</span></div>
+      </div>
+    </div>
+    <div class="panel hide" id="p-tech">
+      <div class="codebar"><span class="tag" style="color:var(--muted)">Read the live data · Supabase REST</span>
+        <button class="btn btn-ghost" id="copyCode" type="button">Copy</button></div>
+<pre class="code" id="codeBlock"><span class="k">const</span> res = <span class="k">await</span> <span class="f">fetch</span>(<span class="s">`${SUPABASE_URL}/rest/v1/rpc/hub_bundle`</span>, {
+  method: <span class="s">"POST"</span>,
+  headers: { apikey: PUBLISHABLE_KEY, <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span> },
+  body: <span class="s">"{}"</span> });
+<span class="k">const</span> hub = <span class="k">await</span> res.<span class="f">json</span>();  <span class="c">// meta, fee schedules, remedies, notices</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="final reveal">
+  <h2>Price your next shipment before it leaves port.</h2>
+  <p>Every origin, every Chapter 99 heading, every CBP fee, on the date your goods enter.</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="#tool">Open the calculator</a>
+    <a class="btn btn-ghost" href="#sources">How the data is sourced</a>
+  </div>
+</section>
+
+<footer>
+  <div class="cols">
+    <div><span class="logo big"><img src="img/blackstone-logo.png" alt="Blackstone Shipping" width="150" height="89"></span><div class="brand" style="margin-top:18px">Entry Desk</div><p style="color:var(--slate);font-size:13.5px;margin:12px 0 0;max-width:260px">US import duty by tariff line, origin and date of entry.</p></div>
+    <div><h5>Product</h5><ul><li><a href="#tool">Compare origins</a></li><li><a href="#tool">Landed cost</a></li><li><a href="#tool">Price an invoice</a></li></ul></div>
+    <div><h5>Sources</h5><ul>
+      <li><a href="https://hts.usitc.gov/" target="_blank" rel="noopener">USITC HTS</a></li>
+      <li><a href="https://www.federalregister.gov/" target="_blank" rel="noopener">Federal Register</a></li>
+      <li><a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins" target="_blank" rel="noopener">CBP CSMS</a></li></ul></div>
+    <div><h5>Checks</h5><ul>
+      <li><a href="https://trade.cbp.dhs.gov/ace/adcvd/adcvd-public/" target="_blank" rel="noopener">AD/CVD orders</a></li>
+      <li><a href="https://rulings.cbp.gov/" target="_blank" rel="noopener">CROSS rulings</a></li>
+      <li><a href="https://www.cbp.gov/trade/basic-import-export/user-fee-table" target="_blank" rel="noopener">CBP user fees</a></li></ul></div>
+    <div><h5>Security</h5><ul><li><a href="#security">Read-only access</a></li><li><a href="#security">Audit trail</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <p><strong style="color:var(--ivory);font-weight:500">Reference tool only, not customs advice.</strong> Binding classification and duty determination rest with CBP and a licensed customs broker. Antidumping and countervailing duties are not modelled and apply on top of everything shown.</p>
+    <span class="sys" id="sysStatus"><i></i>Connecting…</span>
+  </div>
+</footer>
+
+
+<script src="config.js"></script>
+<script>
+/* ---------- data loader: Supabase -------------------------------------------
+   Reads the live tariff data from Supabase with the PUBLISHABLE key (read-only,
+   protected by Row Level Security), then starts the app below.
+   - hub_bundle(): meta, fees by fiscal year, remedies, reference lists, notices
+   - hub_lines():  the ~30,000 tariff lines of the current USITC snapshot,
+                   cached in the browser until the snapshot changes
+   If Supabase cannot be reached, falls back to hts-data.js when it is present. */
+(function(){
+  "use strict";
+  const cfg = window.ENTRY_DESK_CONFIG || {};
+  const CACHE = "entry-desk-lines-v1";
+
+  async function rpc(name, args){
+    if(!cfg.supabaseUrl || !cfg.publishableKey) throw new Error("config.js is missing supabaseUrl or publishableKey");
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+    try{
+      const r = await fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/${name}`, {
+        method: "POST", signal: ctl.signal,
+        headers: {apikey: cfg.publishableKey, "Content-Type": "application/json", Accept: "application/json"},
+        body: JSON.stringify(args || {})});
+      if(!r.ok) throw new Error(`${name}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  async function linesFor(sid){
+    const key = `${location.origin}/__entry-desk/lines/${sid}`;
+    let cache = null;
+    try{ cache = "caches" in window ? await caches.open(CACHE) : null; }catch(e){ cache = null; }
+    if(cache){
+      try{ const hit = await cache.match(key); if(hit) return await hit.json(); }catch(e){}
+    }
+    const lines = await rpc("hub_lines", {p_snapshot: sid});
+    if(cache){
+      try{
+        for(const k of await cache.keys()) await cache.delete(k);   // drop older snapshots
+        await cache.put(key, new Response(JSON.stringify(lines), {headers: {"Content-Type": "application/json"}}));
+      }catch(e){}
+    }
+    return lines;
+  }
+
+  function banner(html, tone){
+    const b = document.createElement("div");
+    b.setAttribute("role", "status");
+    b.style.cssText = "position:sticky;top:0;z-index:50;padding:9px 16px;font:500 13px 'IBM Plex Sans',sans-serif;"
+      + (tone === "bad" ? "background:#E5A95C;color:#07080A" : "background:#0E1015;color:#F5F5F7;border-bottom:1px solid rgba(229,169,92,.4)");
+    b.innerHTML = html;
+    document.body.prepend(b);
+  }
+
+  function loadScript(src){
+    return new Promise((ok, fail) => {
+      const t = document.createElement("script");
+      t.src = src; t.onload = ok; t.onerror = () => fail(new Error(src + " not found"));
+      document.head.appendChild(t);
+    });
+  }
+
+  function startApp(){
+    const code = document.getElementById("hub-app").textContent;
+    const run = document.createElement("script");
+    run.textContent = code;
+    document.body.appendChild(run);
+  }
+
+  window.EntryDeskData = {
+    source: "none",
+    rpc,
+    async refreshUpdates(){ return (await rpc("hub_bundle")).updates || []; }
+  };
+
+  (async function(){
+    const wait = document.createElement("div");
+    wait.id = "hub-loading";
+    wait.style.cssText = "position:fixed;left:16px;bottom:16px;z-index:60;padding:10px 14px;background:#0E1015;"
+      + "color:#9CA3AF;border:1px solid rgba(255,255,255,.12);border-radius:10px;font:500 12px 'JetBrains Mono',monospace";
+    wait.textContent = "Loading live tariff data…";
+    document.body.appendChild(wait);
+    try{
+      const hub = await rpc("hub_bundle");
+      if(!hub.meta || !hub.meta.snapshotId)
+        throw new Error("the database has no tariff schedule yet. Run the HTS sync (sync_hts.py) once.");
+      hub.lines = await linesFor(hub.meta.snapshotId);
+      hub.meta.lines = hub.lines.length;
+      window.HUB = hub;
+      window.EntryDeskData.source = "supabase";
+    }catch(err){
+      console.error("Supabase load failed:", err);
+      try{
+        await loadScript("hts-data.js");
+        window.EntryDeskData.source = "offline-file";
+        banner(`Live database unreachable (${String(err.message).replace(/[<>&]/g, "")}). Showing the offline copy from `
+          + `${(window.HUB && window.HUB.meta && window.HUB.meta.revision) || "an older export"}. Rates may be out of date.`, "warn");
+      }catch(e2){
+        banner(`Could not load tariff data: ${String(err.message).replace(/[<>&]/g, "")}`, "bad");
+      }
+    }finally{
+      wait.remove();
+    }
+    startApp();
+  })();
+})();
+</script>
+<script type="text/plain" id="hub-app">
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=n=>n.toLocaleString("en-US",{maximumFractionDigits:0});
+const pct=r=>r===0?"Free":(r*100).toFixed(Math.abs(r*100%1)<1e-9?1:2).replace(/\.?0+$/,"")+"%";
+const dig=s=>String(s||"").replace(/\D/g,"");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const REDUCE_MOTION=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el,target,prefix="$"){
+  if(!el) return;
+  if(REDUCE_MOTION){ el.textContent=prefix+fmt(target); return; }
+  const start=performance.now(), dur=650;
+  function step(now){
+    const t=Math.min(1,(now-start)/dur);
+    const eased=1-Math.pow(1-t,3);
+    el.textContent=prefix+fmt(target*eased);
+    if(t<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+if(!window.HUB){
+  $("#view-compare").innerHTML=`<div class="sheet"><div class="err">
+    <strong>No tariff data loaded.</strong> The page could not reach the Entry Desk database and
+    no offline copy (<code>hts-data.js</code>) is present. Check <code>config.js</code> (Supabase URL and
+    publishable key) and that the HTS sync has run at least once.
+  </div></div>`;
+  throw new Error("tariff data missing");
+}
+const META=HUB.meta, REM=HUB.remedies, REF=HUB.ref, LINES=HUB.lines, FEES=META.fees;
+/* CBP fee schedules by fiscal year (from the fee_schedules table). */
+const FEE_ROWS=(HUB.feeSchedules&&HUB.feeSchedules.length)?HUB.feeSchedules:[FEES];
+function feesOn(d){
+  d=d||new Date().toISOString().slice(0,10);
+  return FEE_ROWS.find(f=>f.from&&f.from<=d&&d<=f.expires)||FEE_ROWS[FEE_ROWS.length-1]||FEES;
+}
+const feeCovers=(f,d)=>!!(f&&f.from&&f.from<=d&&d<=f.expires);
+/* Section 301 forced-labor rate for an origin on a date (dated rows from remedy_rates). */
+function flRateOn(o,d){
+  const fl=REM.forcedLabor||{};
+  if(!fl.rates) return (fl.countries||{})[o];
+  return fl.rates.filter(r=>r.origin===o&&r.from<=d&&(!r.to||d<=r.to))
+                 .sort((a,b)=>b.from.localeCompare(a.from))[0];
+}
+const [C_HTS,C_DESC,C_GEN,C_SPEC,C_OTHER,C_UNITS]=[0,1,2,3,4,5];
+
+/* ---------- rate parsing (mirrors the Python engine exactly) ---------- */
+function parseRate(raw){
+  const t=(raw||"").trim();
+  if(!t) return {raw:"",free:true,adv:0,compound:false};
+  const low=t.toLowerCase();
+  const specific=/(\d+(\.\d+)?)\s*(cents|¢|\$)\s*\/\s*\w+/i.test(t)||/\/kg|\/liter/.test(low);
+  const m=t.match(/(\d+(?:\.\d+)?)\s*%/);
+  if(low.startsWith("free")&&!m&&!specific) return {raw:t,free:true,adv:0,compound:false};
+  if(m) return {raw:t,free:false,adv:parseFloat(m[1])/100,compound:specific,
+    note:specific?"compound rate — the specific component must be added by hand":""};
+  if(specific) return {raw:t,free:false,adv:null,compound:true,
+    note:"specific rate, charged per unit of quantity — not calculable from value alone"};
+  return {raw:t,free:false,adv:null,compound:false,note:"rate text is not machine-readable"};
+}
+function parseSpecial(raw){
+  const out={},re=/([^()]+?)\s*\(([^)]*)\)/g; let m;
+  while((m=re.exec(raw||""))){const r=parseRate(m[1].trim());
+    m[2].split(",").forEach(c=>{c=c.trim(); if(c) out[c]=r;});}
+  return out;
+}
+const norm=c=>{c=(c||"").toUpperCase(); if(c==="GB")return "UK"; return REF.euMembers.includes(c)?"EU":c;};
+const cname=c=>c==="EU"?"European Union":(REF.countryNames[c]||c);
+
+/* ---------- index + search ---------- */
+const byCode=new Map(); LINES.forEach(r=>byCode.set(dig(r[C_HTS]),r));
+function findLine(q){
+  const d=dig(q); if(!d) return null;
+  if(byCode.has(d)) return byCode.get(d);
+  let best=null;
+  for(const [k,v] of byCode) if(k.startsWith(d)&&(!best||k.length>dig(best[C_HTS]).length)) best=v;
+  return best;
+}
+function search(q,limit=12){
+  q=q.trim(); if(q.length<2) return [];
+  const d=dig(q);
+  if(d.length>=4&&d.length>=q.replace(/[.\s]/g,"").length)
+    return LINES.filter(r=>dig(r[C_HTS]).startsWith(d)).slice(0,limit);
+  const ql=q.toLowerCase();
+  let terms=ql.split(/\s+/).filter(Boolean);
+  for(const [k,v] of Object.entries(REF.keywords||{}))
+    if(ql.includes(k)) terms=terms.concat(v[0].toLowerCase().split(/\s+/).slice(0,2));
+
+  // Where a term lands matters. "rics" sits inside "fabRICS" — a real match,
+  // but a far weaker signal than a term starting a word. Score by position so
+  // whole-word and word-start hits always outrank buried substrings.
+  function hitScore(desc, t){
+    const i = desc.indexOf(t);
+    if(i < 0) return 0;
+    const before = i === 0 ? " " : desc[i-1];
+    const after  = desc[i+t.length] ?? " ";
+    const startsWord = /[^a-z0-9]/.test(before);
+    const endsWord   = /[^a-z0-9]/.test(after);
+    if(startsWord && endsWord) return 1000;   // whole word
+    if(startsWord)             return 600;    // prefix of a word
+    return t.length >= 5 ? 90 : 25;           // buried mid-word
+  }
+
+  const hits=[];
+  for(const r of LINES){
+    const desc=r[C_DESC].toLowerCase();
+    let pts=0, matched=0;
+    for(const t of terms){ const p=hitScore(desc,t); if(p){ pts+=p; matched++; } }
+    if(!matched) continue;
+    // earlier in the description = more central to what the line is about
+    const pos = desc.indexOf(terms.find(t=>desc.includes(t)));
+    const score = -(pts*10) + pos + desc.length*0.4 + (r[C_GEN]?0:400);
+    hits.push([score, r, pts]);
+    if(hits.length>1500) break;
+  }
+  hits.sort((a,b)=>a[0]-b[0]);
+  // If nothing scored better than a buried fragment, say so rather than
+  // presenting weak matches as if they were answers.
+  const best = hits.length ? hits[0][2] : 0;
+  const out = hits.slice(0,limit).map(h=>h[1]);
+  out.weak = best < 600;
+  return out;
+}
+
+/* ---------- the engine ---------- */
+function rateFor(row,iso,opts){
+  const raw=(iso||"").toUpperCase(), o=norm(raw);
+  const col1=parseRate(row[C_GEN]), specials=parseSpecial(row[C_SPEC]);
+  let base=col1, applied="MFN", claimed=null, lapsedNote="";
+  if(opts.fta){
+    for(const code of (REF.originPrograms[raw]||[])){
+      if(!(code in specials)) continue;
+      if(REF.lapsedPrograms.includes(code)){
+        lapsedNote=`Line lists ${REF.specialPrograms[code]||code} but GSP lapsed 31 Dec 2020 and has not been renewed — not applied.`;
+        continue;
+      }
+      base=specials[code]; claimed=code; applied=code; break;
+    }
+  }
+  const usmcaFree=["S","S+","CA","MX"].includes(claimed)&&base.free;
+  const res={iso:o,raw,applied,claimed,usmcaFree,lapsedNote,
+    baseRate:(base.free?0:(base.adv!==null&&!base.compound?base.adv:null)),
+    baseNote:base.note||"",ch99:null,ch99Rate:null,ch99Mode:"",exemptWhy:"",manual:[]};
+  res.date=opts.date;
+  if(res.baseRate===null) res.manual.push(`column-1 rate "${row[C_GEN]}"`);
+
+  const fl=REM.forcedLabor, ed=opts.date;
+  if(fl.effectiveFrom&&ed>=fl.effectiveFrom&&(!fl.effectiveTo||ed<=fl.effectiveTo)){
+    const e=flRateOn(o,ed);
+    if(usmcaFree&&["CA","MX"].includes(o)){
+      res.ch99=o==="CA"?"9903.05.93":"9903.05.94"; res.ch99Rate=0;
+      res.exemptWhy="Exempt — entered duty-free under USMCA. Lost if the goods do not actually qualify under the rules of origin.";
+    } else if(!e){
+      res.ch99="—"; res.ch99Rate=0;
+      res.exemptWhy=`${cname(o)} is not among the 60 covered economies.`;
+    } else if(e.mode==="combined"){
+      res.ch99Mode="combined";
+      if(res.baseRate===null){ res.ch99=e.ch99; res.manual.push("combined-rate ceiling needs an ad valorem equivalent"); }
+      else if(res.baseRate>=e.rate){
+        res.ch99=e.ch99_at_or_above||e.ch99; res.ch99Rate=0;
+        res.exemptWhy=`Column 1 (${pct(res.baseRate)}) already meets the ${pct(e.rate)} ceiling, so no additional duty.`;
+      } else {
+        res.ch99=e.ch99_below||e.ch99; res.ch99Rate=e.rate-res.baseRate;
+        res.exemptWhy=`Combined rate capped at ${pct(e.rate)}; only the ${pct(res.ch99Rate)} difference is added.`;
+      }
+    } else { res.ch99=e.ch99; res.ch99Rate=e.rate; res.ch99Mode="additive"; }
+  }
+  if(["CN","HK"].includes(o)) res.manual.push("Section 301 China list rate (9903.88.xx)");
+  const chap=dig(row[C_HTS]).slice(0,2);
+  const fams=REM.sec232.filter(f=>f.chapters.includes(chap));
+  if(fams.length) res.manual.push(`possible Section 232 scope (${fams.map(f=>f.name).join("; ")})`);
+  if(o==="CA"&&REM.sec338.effectiveFrom&&ed>=REM.sec338.effectiveFrom)
+    res.manual.push("Section 338 Canada +50% if the line is in an annex");
+  for(const p of (REM.programs||[])){
+    if(!["sec122","ieepa"].includes(p.kind)||!p.effective_from) continue;
+    if(ed>=p.effective_from&&(!p.effective_to||ed<p.effective_to))
+      res.manual.push(`${p.name} was in force on this entry date (${p.effective_from} to ${p.effective_to||"open"})`
+        +(p.rate?`, ${pct(p.rate)}`:"")+" — not included in the total; check scope, exemptions and refund status");
+  }
+
+  res.duty=res.baseRate===null?null:res.baseRate+(res.ch99Rate||0);
+  res.mpfExempt=usmcaFree;
+  return res;
+}
+function money(res,value,ocean){
+  const out={duty:null,mpf:0,hmf:0,total:null};
+  if(res.duty!==null) out.duty=value*res.duty;
+  const F=feesOn(res.date);
+  out.mpf=res.mpfExempt?0:Math.min(Math.max(value*F.mpfRate,F.mpfMin),F.mpfMax);
+  out.hmf=ocean?value*F.hmfRate:0;
+  if(out.duty!==null) out.total=out.duty+out.mpf+out.hmf;
+  return out;
+}
+
+/* ---------- origin sets ---------- */
+const SETS={
+  common:["CN","VN","IN","BD","LK","TH","ID","MY","MX","CA","DE","IT","JP","KR","TW","TR"],
+  asia:["CN","HK","VN","IN","BD","LK","PK","TH","ID","MY","KH","PH","SG","JP","KR","TW"],
+  americas:["MX","CA","BR","CO","PE","CL","AR","EC","CR","DO","GT","HN","SV","NI","UY","TT"],
+  europe:["DE","FR","IT","ES","NL","PL","IE","SE","CH","NO","UK","TR","PT","AT","BE","CZ"],
+  all:null
+};
+function originList(){
+  const v = $("#origin").value || "set:common";
+  if(v.startsWith("set:")){
+    const k=v.slice(4);
+    return k==="all" ? Object.keys(REM.forcedLabor.countries) : SETS[k];
+  }
+  return [v];
+}
+
+/* ---------- state ---------- */
+let picked=null, sortKey="total", sortDir=1;
+const opts=()=>({fta:$("#fta").checked,ocean:$("#ocean").checked,date:$("#entryDate").value});
+const shipValue=()=>parseFloat(($("#value").value||"0").replace(/[^0-9.\-]/g,""))||0;
+
+/* ---------- compare view ---------- */
+function renderCompare(){
+  const host=$("#view-compare");
+  if(!picked){
+    host.innerHTML=`<div class="sheet"><div class="empty">
+      <div class="big">Pick a tariff line to compare origins</div>
+      <p>Search by number or by what the goods are — ${fmt0(META.lines)} lines from ${esc(META.revision)}, held in this page. Nothing you type is sent anywhere.</p>
+      <p style="margin-top:10px">Try <code>6109.10.00</code>, <code>headphones</code>, or <code>coconut</code>.</p>
+    </div></div>`;
+    $("#links").hidden=true; return;
+  }
+  const o=opts(), value=shipValue(), ocean=o.ocean;
+  const rows=originList().map(iso=>{
+    const r=rateFor(picked,iso,o), m=money(r,value,ocean);
+    return {iso,r,m};
+  });
+  const computable=rows.filter(x=>x.m.total!==null);
+  const best=computable.length?Math.min(...computable.map(x=>x.m.total)):null;
+  const worst=computable.length?Math.max(...computable.map(x=>x.m.total)):null;
+
+  const key={origin:x=>cname(x.r.iso),base:x=>x.r.baseRate??99,
+    ch99:x=>x.r.ch99Rate??99,duty:x=>x.r.duty??99,total:x=>x.m.total??Infinity};
+  rows.sort((a,b)=>{const ka=key[sortKey](a),kb=key[sortKey](b);
+    return (typeof ka==="string"?ka.localeCompare(kb):ka-kb)*sortDir;});
+
+  const body=rows.map(({iso,r,m})=>{
+    const isBest=m.total!==null&&m.total===best&&computable.length>1;
+    const share=worst&&m.total!==null?Math.max(2,(m.total/worst)*100):0;
+    const dutyCell=r.duty===null?`<span class="manual">not calculable</span>`
+      :`<span class="${r.duty===0?'free':(r.duty>=.25?'hot':'')}">${pct(r.duty)}</span>`;
+    const flag=r.manual.length?`<span class="chip" title="${esc(r.manual.join('; '))}">+${r.manual.length}</span>`:"";
+    const app=r.applied==="MFN"?`<span style="color:var(--ink-soft)">MFN</span>`
+      :`<span class="chip fta">${esc(r.applied)}</span>`;
+    return `<tr class="${isBest?'best':''}">
+      <td><strong>${esc(cname(r.iso))}</strong> <span style="color:var(--ink-soft)">${esc(iso)}</span>${isBest?'<span class="stamp-best">Best rate</span>':''}</td>
+      <td>${app}</td>
+      <td class="num">${r.baseRate===null?'<span class="manual">—</span>':pct(r.baseRate)}</td>
+      <td class="mono" style="font-size:12px">${esc(r.ch99||"—")}</td>
+      <td class="num">${r.ch99Rate===null?'—':pct(r.ch99Rate)}</td>
+      <td class="num">${dutyCell}${flag}</td>
+      <td class="num">${m.total===null?'<span class="manual">—</span>':"$"+fmt(m.total)}</td>
+      <td class="num tot">${m.total===null?'<span class="manual">review</span>':pct(m.total/value)}</td>
+      <td><div class="bar"><i style="width:${share}%;background:${r.duty===0?'var(--clear)':(r.duty>=.25?'var(--stamp)':'var(--ink)')}"></i></div></td>
+    </tr>`;
+  }).join("");
+
+  const spread=(best!==null&&worst!==null&&worst>best)
+    ? `<div class="foot-note"><strong>Spread:</strong> $${fmt(worst-best)} between the cheapest and dearest origin shown, on a $${fmt0(value)} shipment — ${pct((worst-best)/value)} of value.</div>` : "";
+
+  const anyManual=rows.some(x=>x.r.manual.length);
+  const manualList=[...new Set(rows.flatMap(x=>x.r.manual))];
+  const alert=anyManual?`<div class="alert"><h3>Not included in these totals</h3><ul>
+      ${manualList.map(m=>`<li>${esc(m)}</li>`).join("")}
+    </ul></div>`:"";
+
+  host.innerHTML=`<div class="sheet">
+    <div class="sheet-head">
+      <div><h2>${esc(picked[C_HTS])}</h2>
+        <div class="sub">${esc(picked[C_DESC])}</div></div>
+      <div class="seal">Column 1 ${esc(picked[C_GEN]||"inherited")} · unit ${esc(picked[C_UNITS]||"—")}<br>
+        $${fmt0(value)} · ${ocean?"ocean":"air"} · entry ${esc(o.date)}<br>
+        ${rows.length} origin${rows.length===1?"":"s"} compared</div>
+    </div>
+    <table><thead><tr>
+      <th data-k="origin">Country of origin</th>
+      <th>Applied</th><th class="num" data-k="base">Base duty</th>
+      <th>Chapter 99</th><th class="num" data-k="ch99">+ Ch.99</th>
+      <th class="num" data-k="duty">Total duty</th>
+      <th class="num" data-k="total">Duty + fees</th>
+      <th class="num" data-k="total">All-in %</th><th></th>
+    </tr></thead><tbody>${body}</tbody></table>
+    ${spread}${alert}
+  </div>`;
+
+  $$("#view-compare th[data-k]").forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k;
+    if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=1;}
+    renderCompare();
+  });
+
+  const six=dig(picked[C_HTS]).slice(0,6);
+  $("#links").hidden=false;
+  $("#links").innerHTML=`
+    <a target="_blank" rel="noopener" href="https://rulings.cbp.gov/search?term=${six}&collection=ALL&sortBy=RELEVANCE">CROSS rulings for ${six}</a>
+    <a target="_blank" rel="noopener" href="https://trade.cbp.dhs.gov/ace/adcvd/adcvd-public/">Check AD/CVD orders</a>
+    <a target="_blank" rel="noopener" href="https://hts.usitc.gov/search?query=${encodeURIComponent(picked[C_HTS])}">Official HTS entry</a>
+    <button id="liveRateBtn" ${HAS_API?"":"disabled"} style="font:500 12px 'IBM Plex Mono',monospace;
+      padding:8px 12px;border:1px solid ${HAS_API?"var(--ink)":"var(--rule)"};
+      background:transparent;color:${HAS_API?"var(--ink)":"var(--rule)"};
+      cursor:${HAS_API?"pointer":"not-allowed"}"
+      title="${HAS_API?"Compare this line against USITC right now":"Needs the hosted link"}"
+      >&#8635; Check this rate against USITC</button>`;
+}
+
+/* ---------- batch view ---------- */
+function renderBatch(rows){
+  const host=$("#view-batch");
+  if(!rows){
+    host.innerHTML=`<div class="sheet"><div style="padding:18px">
+      <div class="drop" id="drop">
+        <div style="font-family:Archivo,sans-serif;font-size:17px;color:var(--ink);font-weight:600;margin-bottom:8px">Drop a CSV of invoice lines</div>
+        <p style="margin:0 0 12px">Columns: <code>hts</code>, <code>origin</code>, <code>value</code> — optional <code>description</code>, <code>ocean</code>, <code>usmca</code></p>
+        <input type="file" id="file" accept=".csv,.txt,.tsv">
+        <p style="margin:14px 0 0;font-size:12px">Everything is processed in this page. No file is uploaded anywhere.</p>
+      </div></div></div>`;
+    const drop=$("#drop"),file=$("#file");
+    file.onchange=e=>{if(e.target.files[0]) readCsv(e.target.files[0]);};
+    ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+    ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+    drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0]; if(f) readCsv(f);});
+    return;
+  }
+  const o=opts();
+  const priced=rows.map((raw,i)=>{
+    const low={}; Object.entries(raw).forEach(([k,v])=>low[String(k).trim().toLowerCase()]=v);
+    const pick=(...n)=>{for(const x of n) if(low[x]!==undefined&&String(low[x]).trim()) return String(low[x]).trim(); return "";};
+    const hts=pick("hts","hts_code","htsno","hs","hs_code","tariff");
+    const iso=pick("origin","country","coo","country_of_origin");
+    const val=parseFloat(pick("value","customs_value","amount","total","usd").replace(/[^0-9.\-]/g,""))||0;
+    const line=findLine(hts);
+    if(!line) return {i:i+1,hts,iso,val,err:"HTS not found in this schedule"};
+    const truthy=v=>["1","y","yes","true","t","x"].includes(String(v).toLowerCase());
+    const r=rateFor(line,iso,{...o,ocean:low.ocean!==undefined?truthy(low.ocean):o.ocean});
+    const m=money(r,val,low.ocean!==undefined?truthy(low.ocean):o.ocean);
+    return {i:i+1,hts:line[C_HTS],desc:pick("description","desc","product","item")||line[C_DESC],
+      iso,val,r,m,err:""};
+  });
+  const total=priced.reduce((s,p)=>s+(p.m?.total||0),0);
+  const flagged=priced.filter(p=>p.err||p.r?.manual.length).length;
+  host.innerHTML=`<div class="sheet">
+    <div class="sheet-head"><div><h2>${priced.length} invoice lines priced</h2>
+      <div class="sub">$${fmt(total)} in calculable duties and fees${flagged?` · ${flagged} line(s) need review`:""}</div></div>
+      <div class="seal">${esc(META.revision)}<br>entry ${esc(o.date)}</div></div>
+    <table><thead><tr><th>#</th><th>HTS</th><th>Description</th><th>Origin</th>
+      <th class="num">Value</th><th class="num">Duty</th><th class="num">Fees</th>
+      <th class="num">Total</th><th>Status</th></tr></thead><tbody>
+    ${priced.map(p=>`<tr>
+      <td class="mono">${p.i}</td><td class="mono" style="font-size:12px">${esc(p.hts)}</td>
+      <td>${esc((p.desc||"").slice(0,52))}</td><td>${esc(p.iso)}</td>
+      <td class="num">$${fmt0(p.val)}</td>
+      <td class="num">${p.m?.duty!=null?"$"+fmt(p.m.duty):'<span class="manual">—</span>'}</td>
+      <td class="num">${p.m?"$"+fmt(p.m.mpf+p.m.hmf):"—"}</td>
+      <td class="num tot">${p.m?.total!=null?"$"+fmt(p.m.total):'<span class="manual">—</span>'}</td>
+      <td style="font-size:11.5px">${p.err?`<span class="manual">${esc(p.err)}</span>`
+        :(p.r.manual.length?`<span class="manual">${esc(p.r.manual.length)} to review</span>`:'<span class="free">OK</span>')}</td>
+    </tr>`).join("")}
+    </tbody></table>
+    <div class="foot-note">Totals exclude anything flagged for review, plus any AD/CVD. Re-upload to price against a different entry date.
+      <button onclick="renderBatch(null)" style="margin-left:10px;font:600 11px 'IBM Plex Mono';padding:6px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer">Load another file</button></div>
+  </div>`;
+}
+function readCsv(f){
+  const rd=new FileReader();
+  rd.onload=e=>{
+    const txt=e.target.result.replace(/\r/g,"");
+    const [head,...body]=txt.split("\n").filter(l=>l.trim());
+    const d=head.includes("\t")?"\t":",";
+    const cols=head.split(d).map(c=>c.trim().replace(/^"|"$/g,""));
+    renderBatch(body.map(l=>{
+      const cells=l.split(d).map(c=>c.trim().replace(/^"|"$/g,""));
+      return Object.fromEntries(cols.map((c,i)=>[c,cells[i]??""]));
+    }));
+  };
+  rd.readAsText(f);
+}
+
+/* ---------- landed cost view ---------- */
+function renderLanded(){
+  const host=$("#view-landed");
+  const sec232opts=(REM.sec232||[]).map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("");
+  host.innerHTML=`<div class="sheet"><div style="padding:16px">
+    <div class="controls" style="box-shadow:none">
+      <div class="f grow"><label for="lc-hts">HTS number</label>
+        <input type="text" id="lc-hts" placeholder="2306.50.00.00"></div>
+      <div class="f"><label for="lc-origin">Origin (ISO-2)</label>
+        <input type="text" id="lc-origin" maxlength="2" style="width:70px;text-transform:uppercase" placeholder="IN"></div>
+      <div class="f"><label for="lc-value">Customs value USD</label>
+        <input type="text" id="lc-value" value="45000" inputmode="decimal" style="width:130px"></div>
+      <div class="f"><label for="lc-date">Entry date</label>
+        <input type="date" id="lc-date" style="width:150px"></div>
+      <div class="f"><label for="lc-mode">Mode of transport</label>
+        <select id="lc-mode" style="width:110px">
+          <option value="ocean">Ocean</option><option value="air">Air</option><option value="other">Other</option>
+        </select></div>
+    </div>
+    <div class="controls" style="box-shadow:none;margin-top:8px;border-top:none">
+      <label class="chk"><input type="checkbox" id="lc-fta" checked> Claim FTA rate</label>
+      <label class="chk"><input type="checkbox" id="lc-usmca"> USMCA qualifies</label>
+      <label class="chk"><input type="checkbox" id="lc-formal" checked> Formal entry</label>
+      <label class="chk"><input type="checkbox" id="lc-electronic" checked> Filed electronically</label>
+      <label class="chk"><input type="checkbox" id="lc-cafta"> CAFTA-DR textile</label>
+      <label class="chk"><input type="checkbox" id="lc-pharma"> Pharmaceutical</label>
+      <label class="chk"><input type="checkbox" id="lc-aircraft"> Civil aircraft</label>
+      <label class="chk"><input type="checkbox" id="lc-transit"> In-transit exception</label>
+      <div class="f"><label for="lc-232">Section 232 scope</label>
+        <select id="lc-232" style="width:220px"><option value="">(none)</option>${sec232opts}</select></div>
+      <button id="lc-calc" style="font:600 12px 'Archivo',sans-serif;letter-spacing:.03em;padding:9px 18px;
+        border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer">Calculate</button>
+    </div>
+    <div id="lc-output" style="margin-top:16px"></div>
+  </div></div>`;
+  $("#lc-date").value=new Date().toISOString().slice(0,10);
+  $("#lc-calc").onclick=computeLanded;
+  ["lc-hts","lc-origin","lc-value"].forEach(id=>
+    $("#"+id).addEventListener("keydown",e=>{if(e.key==="Enter") computeLanded();}));
+}
+function computeLanded(){
+  const out=$("#lc-output");
+  const htsq=$("#lc-hts").value.trim(), iso=$("#lc-origin").value.trim().toUpperCase();
+  const value=parseFloat($("#lc-value").value.replace(/[^0-9.\-]/g,""))||0;
+  const date=$("#lc-date").value||new Date().toISOString().slice(0,10);
+  const mode=$("#lc-mode").value, ocean=mode==="ocean";
+  const fta=$("#lc-fta").checked, usmca=$("#lc-usmca").checked;
+  const formal=$("#lc-formal").checked, electronic=$("#lc-electronic").checked;
+  const extra=[];
+  if($("#lc-cafta").checked) extra.push("CAFTA-DR textile exemption claimed");
+  if($("#lc-pharma").checked) extra.push("Pharmaceutical exemption claimed");
+  if($("#lc-aircraft").checked) extra.push("Civil aircraft exemption claimed");
+  if($("#lc-transit").checked) extra.push("In-transit exception claimed");
+  const sec232=$("#lc-232").value;
+  const sec232name=sec232?(REM.sec232||[]).find(f=>f.id===sec232)?.name:"";
+
+  const line=findLine(htsq);
+  if(!line){ out.innerHTML=`<div class="alert"><h3>Can't price this</h3>
+    <p style="margin:0">No HTS line matching "${esc(htsq)}" in this schedule.</p></div>`; return; }
+  if(!iso){ out.innerHTML=`<div class="alert"><h3>Can't price this</h3>
+    <p style="margin:0">Enter a two-letter country of origin (e.g. IN, CN, MX).</p></div>`; return; }
+  if(!value){ out.innerHTML=`<div class="alert"><h3>Can't price this</h3>
+    <p style="margin:0">Enter a customs value greater than zero.</p></div>`; return; }
+
+  const r=rateFor(line,iso,{fta,ocean,date});
+  const F=feesOn(date);
+  const mpfExempt=r.mpfExempt||usmca;
+  let mpf,mpfNote;
+  if(mpfExempt){ mpf=0; mpfNote="exempt — USMCA-qualifying goods"; }
+  else if(formal){
+    mpf=Math.min(Math.max(value*F.mpfRate,F.mpfMin),F.mpfMax);
+    if(!electronic) mpf+=F.mpfManual;
+    mpfNote=`${F.label||""} ${(F.mpfRate*100).toFixed(4)}% ad valorem (min $${fmt(F.mpfMin)}/max $${fmt(F.mpfMax)})`
+      +(!electronic?` + $${fmt(F.mpfManual)} manual-filing surcharge`:"");
+  } else {
+    mpf=F.mpfInformal; mpfNote=`${F.label||""} flat, automated — informal entry`;
+  }
+  const hmf=ocean?value*F.hmfRate:0;
+  const dutyKnown=r.duty!==null;
+  const duty=dutyKnown?value*r.duty:0;
+  const totalFeesDuty=duty+mpf+hmf;
+  const totalLanded=value+totalFeesDuty;
+
+  const manual=[...r.manual, ...extra];
+  if(!feeCovers(F,date)) manual.push(`No CBP fee schedule is loaded for ${date}; fees use ${F.label||"the latest schedule"} — add the right fiscal year in fee_schedules`);
+  if(sec232) manual.push(`Section 232 scope declared (${sec232name||sec232}) — check the current rate; not modeled numerically here`);
+
+  out.innerHTML=`<div class="sheet">
+    <div class="sheet-head"><div><h2>${esc(line[C_HTS])}</h2>
+      <div class="sub">${esc(line[C_DESC].slice(0,110))}</div></div>
+      <div class="seal">${esc(cname(iso))} · $${fmt0(value)} · ${mode} · entry ${esc(date)}</div></div>
+    <table><tbody>
+      <tr><td>Base duty applied (${esc(r.applied)})</td><td class="num">${r.baseRate===null?'<span class="manual">—</span>':pct(r.baseRate)}</td></tr>
+      <tr><td>Chapter 99 heading</td><td class="num mono" style="font-size:12px">${esc(r.ch99||"—")}${r.ch99Rate?` &nbsp; +${pct(r.ch99Rate)}`:""}</td></tr>
+      <tr><td class="tot">Total duty rate</td><td class="num tot">${dutyKnown?pct(r.duty):'<span class="manual">not calculable</span>'}</td></tr>
+      <tr><td>Duty owed</td><td class="num">${dutyKnown?"$"+fmt(duty):"—"}</td></tr>
+      <tr><td>Merchandise Processing Fee <span style="color:var(--ink-soft);font-size:11.5px">(${esc(mpfNote)})</span></td><td class="num">$${fmt(mpf)}</td></tr>
+      <tr><td>Harbor Maintenance Fee${ocean?"":' <span class="manual">(not applicable — not ocean)</span>'}</td><td class="num">$${fmt(hmf)}</td></tr>
+      <tr><td class="tot">Total computed duties + fees</td><td class="num tot">$${fmt(totalFeesDuty)}</td></tr>
+      <tr><td class="tot">TOTAL LANDED (ex freight/insurance)</td><td class="num tot count" id="lc-total-cell">$0.00</td></tr>
+      <tr><td>Effective duty + fee rate</td><td class="num">${pct(totalFeesDuty/value)}</td></tr>
+    </tbody></table>
+    ${manual.length?`<div class="alert"><h3>Incomplete — the total above excludes these, and they are real money</h3>
+      <ul>${manual.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
+    <div class="foot-note">Antidumping and countervailing duties are not modeled here and apply on top of everything shown — check the ACE AD/CVD search for this line and origin.
+      Reference tool only; binding classification and duty determination rest with CBP and a licensed customs broker.</div>
+  </div>`;
+  countUp($("#lc-total-cell"), totalLanded);
+}
+
+/* ---------- what changed view ---------- */
+function renderChanged(){
+  const d=HUB.diff||{available:false};
+  const host=$("#view-changed");
+  if(!d.available){
+    host.innerHTML=`<div class="sheet"><div class="empty">
+      <div class="big">No prior snapshot to compare</div>
+      <p>This export only has one HTS sync recorded, so there's nothing to diff yet.
+      Run <code>--sync</code> again after the next schedule update, then re-run <code>--export-web</code> — the comparison will appear here.</p>
+    </div></div>`;
+    return;
+  }
+  const rows=d.changes||[];
+  host.innerHTML=`<div class="sheet">
+    <div class="sheet-head"><div><h2>What changed</h2>
+      <div class="sub">${esc((d.oldFetched||"").slice(0,10))} (${esc(d.oldLabel)}) &rarr; ${esc((d.newFetched||"").slice(0,10))} (${esc(d.newLabel)})</div></div>
+      <div class="seal">${fmt0(rows.length)} line(s) changed${d.truncated?` of ${fmt0(d.totalChanges)} total`:""}</div></div>
+    ${rows.length?`<table><thead><tr><th>Change</th><th>HTS</th><th>Description</th>
+        <th>Old Col-1</th><th>New Col-1</th></tr></thead><tbody>
+      ${rows.map(c=>`<tr>
+        <td><span class="${c.kind==='ADDED'?'free':(c.kind==='REMOVED'?'hot':'')}">${esc(c.kind)}</span></td>
+        <td class="mono" style="font-size:12px">${esc(c.htsno)}</td>
+        <td>${esc((c.description||"").slice(0,70))}</td>
+        <td class="mono" style="font-size:12px">${esc(c.oldGeneral||"—")}</td>
+        <td class="mono" style="font-size:12px">${esc(c.newGeneral||"—")}</td>
+      </tr>`).join("")}
+      </tbody></table>`
+      :`<div class="empty"><div class="big">No Column-1/Special rate changes between these two syncs</div>
+        <p>Chapter 99 trade-remedy changes (Section 232/301/338 etc.) aren't captured by this diff — see Tariff updates for those.</p></div>`}
+  </div>`;
+}
+
+/* ---------- updates view ---------- */
+
+/* ---------- live sources, via our own server ----------------------------
+   Federal Register notices are synced into Supabase every hour
+   by the sync-notices Edge Function, so "Refresh" re-reads the database.
+   The one-line live-rate check still calls USITC through /api/hts-check
+   (a Vercel Function), because USITC sends no CORS header. */
+const API = { notices: "/api/notices", csms: "/api/csms", hts: "/api/hts-check" };
+
+// Functions only exist behind a real host. A downloaded file has no server.
+const HAS_API = location.protocol === "http:" || location.protocol === "https:";
+
+let liveNotices = null, liveState = "idle", liveErr = "", liveSources = [];
+
+async function getJSON(url, ms = 15000){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try{
+    const r = await fetch(url, {signal: ctl.signal, headers: {Accept: "application/json"}});
+    const body = await r.json().catch(() => null);
+    if(!body) throw new Error(`no JSON back (HTTP ${r.status})`);
+    return {httpOk: r.ok, body};
+  } finally { clearTimeout(timer); }
+}
+
+async function fetchLiveNotices(){
+  if(!window.EntryDeskData||window.EntryDeskData.source!=="supabase")
+    throw new Error("the live database is not reachable from this copy of the page");
+  const all = await window.EntryDeskData.refreshUpdates();
+  const rows = all.filter(r => r.isLive);
+  liveSources = [`Entry Desk database — ${rows.length} recent notices from the Federal Register (synced hourly)`];
+  liveErr = "";
+  if(!rows.length){ liveState = "blocked"; throw new Error("no synced notices yet — check the sync-notices job"); }
+  liveState = "ok";
+  return rows.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+}
+
+async function refreshNotices(btn){
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = "Checking live sources…";
+  try{
+    const rows = await fetchLiveNotices();
+    const known = new Set((HUB.updates || []).map(u => u.citation || u.url || u.title));
+    const fresh = rows.filter(r => !known.has(r.citation || r.url || r.title));
+    liveNotices = rows; renderUpdates();
+    alert(
+      (fresh.length
+        ? `${fresh.length} item${fresh.length > 1 ? "s" : ""} not in the built-in list:\n\n`
+          + fresh.slice(0, 8).map(r => "  " + (r.date || "          ") + "  " + r.title.slice(0, 58)).join("\n")
+          + (fresh.length > 8 ? `\n  … and ${fresh.length - 8} more` : "")
+          + "\n\nMarked LIVE in the list below."
+        : "Live sources answered. Nothing published that is not already listed.")
+      + "\n\n" + liveSources.join("\n")
+      + (liveErr ? "\n\nPartial: " + liveErr : ""));
+  }catch(err){
+    renderUpdates();
+    alert("Could not reach the live sources.\n\n" + err.message + "\n\n"
+      + (HAS_API
+          ? "The Entry Desk database did not answer. Check config.js and the Supabase project status."
+          : "A downloaded file cannot call out at all. Use the hosted link.")
+      + "\n\nThe list below is still what was current when this file was built.");
+  }finally{ btn.disabled = false; btn.textContent = original; }
+}
+
+/* Spot-check one tariff line against USITC right now. */
+async function checkLiveRate(hts, btn){
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = "Checking USITC…";
+  try{
+    const {body} = await getJSON(`${API.hts}?hts=${encodeURIComponent(hts)}`);
+    if(!body.ok) throw new Error(body.reason || "unavailable");
+    if(!body.found){ alert(`USITC has no exact match for ${hts} in the live schedule.`); return; }
+    const local = findLine(hts);
+    const lg = (local && local[C_GEN]) || "", ls = (local && local[C_SPEC]) || "";
+    const same = lg === body.line.general && ls === body.line.special;
+    alert(same
+      ? `Matches USITC.\n\n${hts}\nColumn 1: ${body.line.general || "(inherited)"}`
+        + (body.inheritedFrom ? `  (from ${body.inheritedFrom})` : "")
+        + "\n\nThis page's rates are current for this line."
+      : `DIFFERS from USITC.\n\n${hts}`
+        + `\n  this page : ${lg || "(blank)"}    special: ${ls || "—"}`
+        + `\n  USITC now : ${body.line.general || "(blank)"}    special: ${body.line.special || "—"}`
+        + "\n\nA newer revision has been published. Re-export and redeploy.");
+  }catch(err){
+    alert("Could not check the live rate.\n\n" + err.message + "\n\n"
+      + (HAS_API ? "The API functions may not be deployed on this site."
+                 : "A downloaded file cannot call out. Use the hosted link."));
+  }finally{ btn.disabled = false; btn.textContent = original; }
+}
+
+function renderUpdates(){
+  const snap=HUB.updates||[];
+  const known=new Set(snap.map(x=>x.citation||x.url||x.title));
+  const extra=(liveNotices||[]).filter(r=>!known.has(r.citation||r.url||r.title));
+  const u = extra.length
+    ? [...snap.filter(x=>x.type==="UPCOMING"), ...extra,
+       ...snap.filter(x=>x.type!=="UPCOMING")].slice(0,140)
+    : snap;
+  const age=Math.round((Date.now()-new Date(META.exported))/864e5);
+  // How current is this list, really? Two different questions: when the file
+  // was built, and how recent the newest notice in it is.
+  const newest = META.updatesNewest || "";
+  const newestAge = newest ? Math.round((Date.now()-new Date(newest))/864e5) : null;
+  const live = META.updatesLive;
+  $("#view-updates").innerHTML=`<div class="sheet">
+    <div class="sheet-head"><div><h2>Tariff updates</h2>
+      <div class="sub">${META.exported?`Notices last synced ${esc(String(META.exported).slice(0,16).replace("T"," "))} UTC${age>1?` — ${age} days ago`:""}`:"Notices not synced yet — the hourly sync-notices job has not run"}${
+        newest ? ` &nbsp;·&nbsp; newest notice ${esc(newest)}` : ""}</div></div>
+      <div class="seal">${u.length} entries<br>${live?"incl. live Federal Register":"curated list only"}</div></div>
+    ${(newestAge!==null && newestAge>21) ? `<div class="alert">
+      <h3>The newest notice here is ${newestAge} days old</h3>
+      <p style="margin:0">Trade actions have almost certainly been published since.
+      ${live ? "The live feed was reachable when this file was built, so this may simply be a quiet period — but verify before relying on it."
+             : "The live feed was <strong>not</strong> reachable when this file was built, so only the built-in changelog is shown."}
+      Check <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins" target="_blank" rel="noopener">CBP CSMS bulletins</a> —
+      filing instructions land there first.</p></div>` : ""}
+    ${age>2?`<div class="alert"><h3>The notices sync has not run for ${age} days</h3>
+      <p style="margin:0">This list normally refreshes every hour. Check the sync-notices job in Supabase. For anything since,
+      check <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins" target="_blank" rel="noopener">CBP CSMS bulletins</a> —
+      that is where filing instructions land first.</p></div>`:""}
+    <div style="padding:11px 18px;border-bottom:1px solid var(--rule-soft);
+      display:flex;flex-wrap:wrap;gap:9px;align-items:center;background:transparent">
+      <button id="refreshNotices" style="font:600 12px 'Archivo',sans-serif;letter-spacing:.04em;
+        padding:9px 16px;border:none;background:var(--ink);color:#fff;cursor:pointer">
+        &#8635; Refresh live updates</button>
+      <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins" target="_blank" rel="noopener"
+        style="font:500 12px 'IBM Plex Mono',monospace;padding:9px 13px;border:1px solid var(--rule);
+        background:transparent;color:var(--ink);border-radius:10px;text-decoration:none">CBP CSMS bulletins &#8599;</a>
+      <span style="font-size:11.5px;color:${liveState==="blocked"?"var(--stamp)":"var(--ink-soft)"}">${
+        liveState==="ok" ? `Live notices merged in — ${(liveNotices||[]).length} retrieved.`
+        : liveState==="blocked" ? "Live refresh blocked by the browser. Showing the built-in list."
+        : "Checks the Federal Register and CBP CSMS for anything newer."}</span>
+    </div>
+    <table><thead><tr><th>Date</th><th>Source</th><th>Citation</th><th>Title</th></tr></thead><tbody>
+    ${u.map(a=>`<tr${a.isLive?' style="background:rgba(16,185,129,.05)"':''}><td class="mono" style="font-size:12px">${esc(a.date)}${
+      a.isLive?'<br><span style="font-size:9px;letter-spacing:.1em;color:var(--clear);font-weight:700">LIVE</span>':''}</td>
+      <td style="font-size:12px;color:var(--ink-soft)">${esc((a.agency||"").slice(0,26))}</td>
+      <td class="mono" style="font-size:11.5px">${esc(a.citation)}</td>
+      <td>${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(a.title)}</a>`:esc(a.title)}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  const rb=$("#refreshNotices");
+  if(rb) rb.onclick=()=>refreshNotices(rb);
+}
+
+/* ---------- wiring ---------- */
+(function init(){
+  const fetched=(META.fetched||"").slice(0,10);
+  const age=Math.round((Date.now()-new Date(fetched))/864e5);
+  const stale=age>45;
+  $("#vintage").className="vintage"+(stale?" stale":"");
+    // Schedule-age dial. Green under 30 days, amber to 45, red past it —
+  // 45 is where the app already starts warning that rates may have moved.
+  (function(){
+    const arc=$("#ageArc"), num=$("#ageNum"), dial=$("#agedial");
+    if(!arc||!num) return;
+    const C=2*Math.PI*43, days=Math.max(0,age||0);
+    const frac=Math.min(days/45,1);
+    const col = days>45 ? "#E5A95C" : days>30 ? "#E5A95C" : "#10B981";
+    num.textContent = days>999 ? "999+" : String(days);
+    if(days>99) num.setAttribute("font-size","22"); if(days>999) num.setAttribute("font-size","18");
+    arc.setAttribute("stroke",col);
+    dial.setAttribute("title",
+      `Local schedule is ${days} day${days===1?"":"s"} old`
+      + (days>45 ? " — past the 45-day mark, re-sync and re-export." : "."));
+    requestAnimationFrame(()=>{ arc.style.strokeDashoffset = String(C*(1-frac)); });
+  })();
+  $("#vintage").innerHTML=`<b>Tariff schedule</b>${esc(META.revision)}<br>
+    fetched ${esc(fetched)}${stale?` <span class="warn">· ${age} days old</span>`:` · ${age}d ago`}<br>
+    fees ${esc(FEES.label)} · ${fmt0(META.lines)} lines`;
+
+  $("#entryDate").value=new Date().toISOString().slice(0,10);
+
+  /* typeahead */
+  let hits=[],idx=-1;
+  const ta=$("#ta"),input=$("#hts");
+  const close=()=>{ta.hidden=true;idx=-1;};
+  const paint=()=>{
+    const warn = hits.weak && hits.length
+      ? `<div style="padding:7px 10px;background:rgba(229,169,92,.08);border-bottom:1px solid var(--rule);
+           font-size:11.5px;color:var(--pending);cursor:default" data-noclick="1">
+           Only partial matches — "${esc(input.value.trim())}" appears inside longer words. Check the spelling.
+         </div>` : "";
+    ta.innerHTML=warn+hits.map((r,i)=>`<div role="option" aria-selected="${i===idx}" data-i="${i}">
+      <code>${esc(r[C_HTS])}</code><small>${esc(r[C_DESC].slice(0,88))}${r[C_GEN]?` · ${esc(r[C_GEN])}`:""}</small></div>`).join("");
+    ta.hidden=!hits.length;
+  };
+  const choose=i=>{const r=hits[i]; if(!r) return; picked=r; input.value=r[C_HTS]; close(); renderCompare(); sync();};
+  input.addEventListener("input",()=>{hits=search(input.value);idx=-1;paint();});
+  input.addEventListener("keydown",e=>{
+    if(ta.hidden){ if(e.key==="Enter"){e.preventDefault(); const r=findLine(input.value)||search(input.value,1)[0]; if(r){picked=r;input.value=r[C_HTS];renderCompare();sync();}} return;}
+    if(e.key==="ArrowDown"){idx=Math.min(idx+1,hits.length-1);paint();e.preventDefault();}
+    else if(e.key==="ArrowUp"){idx=Math.max(idx-1,0);paint();e.preventDefault();}
+    else if(e.key==="Enter"){
+      // With the list open but nothing highlighted, take an exact code
+      // match if there is one, otherwise the top suggestion. Enter
+      // should never be a no-op.
+      e.preventDefault();
+      if(idx>=0){ choose(idx); }
+      else {
+        const exact=findLine(input.value);
+        if(exact && dig(exact[C_HTS])===dig(input.value)){
+          picked=exact; input.value=exact[C_HTS]; close(); renderCompare(); sync();
+        } else if(hits.length){ choose(0); }
+      }
+    }
+    else if(e.key==="Escape") close();
+  });
+  ta.addEventListener("mousedown",e=>{if(e.target.closest("[data-noclick]"))return;const d=e.target.closest("[data-i]"); if(d) choose(+d.dataset.i);});
+  input.addEventListener("blur",()=>setTimeout(close,150));
+
+  /* populate single-origin dropdown from every country this schedule knows about */
+  (function fillOrigins(){
+    // One control. Comparison sets and single countries in the same list —
+    // two dropdowns that could contradict each other was the confusing part.
+    const cov=Object.keys(REM.forcedLabor.countries||{});
+    const covSet=new Set(cov);
+    const others=Object.keys(REF.countryNames||{}).filter(c=>!covSet.has(norm(c)));
+    const opt=c=>`<option value="${esc(c)}">${esc(cname(c))} (${esc(c)})</option>`;
+    const byName=(a,b)=>cname(a).localeCompare(cname(b));
+    $("#origin").innerHTML =
+      '<optgroup label="Compare several at once">'
+      + '<option value="set:common">Common sourcing origins</option>'
+      + '<option value="set:asia">Asia</option>'
+      + '<option value="set:americas">Americas &amp; USMCA</option>'
+      + '<option value="set:europe">Europe</option>'
+      + '<option value="set:all">All 60 covered economies</option>'
+      + '</optgroup>'
+      + '<optgroup label="One country — covered by Section 301 forced labor">'
+      + cov.sort(byName).map(opt).join("")
+      + '</optgroup>'
+      + '<optgroup label="One country — other">'
+      + others.sort(byName).map(opt).join("")
+      + '</optgroup>';
+    $("#origin").value = "set:common";
+  })();
+
+  ["value","entryDate","origin","ocean","fta"].forEach(id=>
+    $("#"+id).addEventListener("change",()=>{renderCompare();sync();}));
+  $("#value").addEventListener("input",()=>{if(picked) renderCompare();});
+
+
+  $$(".tabs button").forEach(b=>b.onclick=()=>{
+    $$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+    ["compare","landed","batch","changed","updates"].forEach(v=>$("#view-"+v).classList.toggle("hide",v!==b.dataset.view));
+    $("#links").hidden=b.dataset.view!=="compare"||!picked;
+    if(b.dataset.view==="batch"&&!$("#drop")&&!$("#view-batch").querySelector("table")) renderBatch(null);
+    if(b.dataset.view==="updates") renderUpdates();
+    if(b.dataset.view==="changed") renderChanged();
+    if(b.dataset.view==="landed"&&!$("#view-landed").querySelector("table,.controls")) renderLanded();
+  });
+
+  function sync(){
+    if(!picked) return;
+    const u=new URL(location);
+    u.searchParams.set("hts",picked[C_HTS]);
+    u.searchParams.set("value",shipValue());
+    u.searchParams.set("date",$("#entryDate").value);
+    u.searchParams.set("origin",$("#origin").value||"set:common");
+    history.replaceState(null,"",u);
+  }
+
+  const q=new URLSearchParams(location.search);
+  if(q.get("value")) $("#value").value=q.get("value");
+  if(q.get("date")) $("#entryDate").value=q.get("date");
+  if(q.get("origin")) $("#origin").value=q.get("origin");
+  else if(q.get("set")) $("#origin").value="set:"+q.get("set");
+  if(q.get("hts")){ const r=findLine(q.get("hts")); if(r){picked=r; $("#hts").value=r[C_HTS];} }
+
+  renderCompare();
+  renderBatch(null);
+
+  /* ================= landing sections: all figures come from the live data ================= */
+  (function(){
+    const today=new Date().toISOString().slice(0,10);
+    const live=window.EntryDeskData&&window.EntryDeskData.source==="supabase";
+    const usd=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+    // proof strip
+    const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
+    set("kLines", fmt0(LINES.length));
+    set("kEcon", String(Object.keys((REM.forcedLabor||{}).countries||{}).length));
+    const checked=(META.fetched||"").slice(0,10);
+    const ageD=checked?Math.max(0,Math.round((Date.now()-new Date(checked))/864e5)):null;
+    set("kCheck", ageD===null?"—":ageD===0?"Today":ageD===1?"1 day":ageD+" days");
+
+    // hero live example: the real engine, three origins
+    const SC=[{iso:"IN",name:"India"},{iso:"VN",name:"Vietnam"},{iso:"MX",name:"Mexico"}];
+    const HTS="6109.10.00", VAL=50000;
+    const row=findLine(HTS);
+    const flow=document.getElementById("pvFlow"), stat=document.getElementById("pvStat");
+    function show(i){
+      if(!row){ flow.innerHTML='<div class="step"><span>Tariff line not in the loaded schedule</span><b>—</b></div>'; return; }
+      const r=rateFor(row,SC[i].iso,{fta:true,ocean:true,date:today}), m=money(r,VAL,true);
+      const steps=[
+        [r.applied==="MFN"?"Base rate (MFN)":"Base rate (FTA claim "+r.applied+")", r.baseRate===null?"manual":pct(r.baseRate)],
+        ["Chapter 99 · "+(r.ch99&&r.ch99!=="—"?r.ch99:"none"), r.ch99Rate?("+"+pct(r.ch99Rate)):(r.ch99?"exempt":"—")],
+        ["CBP fees (MPF + HMF)", usd(m.mpf+m.hmf)],
+      ];
+      flow.classList.add("swap");
+      setTimeout(()=>{
+        flow.innerHTML=steps.map(s=>`<div class="step"><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join("")
+          +`<div class="step total"><span>Duty + fees on ${usd(VAL)}</span><b>${m.total===null?"manual":usd(m.total)}</b></div>`;
+        flow.classList.remove("swap");
+      },REDUCE_MOTION?0:160);
+      const free=r.duty===0;
+      stat.className="stat"+(free?"":" warn");
+      stat.textContent=r.duty===null?"Needs review":(free?"Duty-free":"Total duty "+pct(r.duty));
+      document.getElementById("pvNote").textContent=`HTS ${HTS} · cotton T-shirts · ${SC[i].name} · entry ${today}`;
+    }
+    $$("#pvTabs button").forEach(b=>b.onclick=()=>{
+      $$("#pvTabs button").forEach(x=>x.setAttribute("aria-selected",x===b)); show(+b.dataset.i);});
+    show(0);
+
+    // fee calculator (fee schedule in force today)
+    const F=feesOn(today), sl=document.getElementById("feeSlider");
+    document.getElementById("feeLabel").textContent=
+      `Merchandise Processing Fee and Harbor Maintenance Fee, ${F.label||""} rates${F.cite?" ("+F.cite+")":""}.`;
+    function fees(){
+      const v=Math.round(Math.pow(10,3+3*(+sl.value)/100)/100)*100;   // $1,000 to $1,000,000, log scale
+      const mpf=Math.min(Math.max(v*F.mpfRate,F.mpfMin),F.mpfMax), hmf=v*F.hmfRate;
+      set("feeValue","$"+fmt0(v)); set("feeMpf",usd(mpf)); set("feeHmf",usd(hmf));
+    }
+    sl.addEventListener("input",fees); fees();
+
+    // notices digest
+    const dg=document.getElementById("digest"), dl=document.getElementById("digestLive");
+    function digest(){
+      const all=(HUB.updates||[]).filter(u=>u.type!=="UPCOMING");
+      const list=(dl.checked?all.filter(u=>u.isLive):all).slice(0,4);
+      set("digestMeta", dl.checked?"Synced from the Federal Register":"All notices, including curated");
+      dg.innerHTML=list.length?list.map(u=>`<li><span>${esc(u.date||"new")}</span><div>${u.url
+        ?`<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.title)}</a>`:esc(u.title)}</div></li>`).join("")
+        :`<li><span>—</span><div>No synced notices yet. The hourly job fills this in.</div></li>`;
+    }
+    dl.addEventListener("change",digest); digest();
+
+    // executive / technical switcher + copy
+    $$("#dualTabs button").forEach(b=>b.onclick=()=>{
+      $$("#dualTabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+      document.getElementById("p-exec").classList.toggle("hide",b.dataset.p!=="exec");
+      document.getElementById("p-tech").classList.toggle("hide",b.dataset.p!=="tech");
+    });
+    const cp=document.getElementById("copyCode");
+    cp.onclick=async()=>{
+      try{ await navigator.clipboard.writeText(document.getElementById("codeBlock").textContent); cp.textContent="Copied"; }
+      catch(e){ cp.textContent="Select and copy"; }
+      setTimeout(()=>cp.textContent="Copy",1800);
+    };
+
+    // footer status: honest, from the data
+    const sys=document.getElementById("sysStatus");
+    const fresh=ageD!==null&&ageD<=2;
+    sys.className="sys"+(live&&fresh?"":" off");
+    sys.lastChild.textContent = live ? (fresh?"Live data connected · schedule checked "+checked:"Live, but the schedule check is "+ageD+" days old")
+                                     : "Offline copy · live database not reachable";
+
+    // card spotlight follows the cursor
+    $$(".card").forEach(c=>c.addEventListener("pointermove",e=>{
+      const r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");}));
+
+    // reveal on scroll
+    const els=$$(".reveal");
+    if(REDUCE_MOTION||!("IntersectionObserver" in window)) els.forEach(e=>e.classList.add("in"));
+    else { const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{threshold:.12});
+           els.forEach(e=>io.observe(e)); }
+  })();
+})();
+</script>
+</body>
+</html>

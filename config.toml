@@ -1,0 +1,4 @@
+# Used by the Supabase CLI when deploying the Edge Function.
+# The function checks the secret key itself, so platform JWT checking is off.
+[functions.sync-notices]
+verify_jwt = false
