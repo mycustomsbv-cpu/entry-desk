@@ -1,0 +1,32 @@
+name: Weekly AD/CVD order check
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # every Monday, 05:17 UTC
+  workflow_dispatch:       # the "Run workflow" button
+    inputs:
+      dry_run:
+        description: "Only show the changes, save nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adcvd-weekly
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check the official list and update Supabase
+        env:
+          SUPABASE_URL: https://bwpmvdhvwgshvazlkbce.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python -u scripts/sync_adcvd.py ${{ inputs.dry_run && '--dry-run' || '' }}
